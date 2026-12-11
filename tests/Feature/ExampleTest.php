@@ -2,18 +2,20 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    /**
-     * A basic test example.
-     */
-    public function test_the_application_returns_a_successful_response(): void
+    public function test_the_application_entry_point(): void
     {
-        $response = $this->get('/');
+        if (Route::has('login')) {
+            $this->get('/')->assertRedirectToRoute('login');
+            $this->withoutVite()->get(route('login'))->assertOk();
 
-        $response->assertStatus(200);
+            return;
+        }
+
+        $this->get('/')->assertOk();
     }
 }

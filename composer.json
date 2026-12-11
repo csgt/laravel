@@ -74,8 +74,7 @@
             "@php artisan octane:install --server=swoole",
             "@php artisan make:csgtcancerbero",
             "@php artisan make:csgtmenu",
-            "@php artisan ui adminlte",
-            "@php artisan ui adminlte --auth",
+            "@php artisan ui sidebar --auth --no-interaction",
             "@php artisan make:csgtdocker",
             "@php artisan vendor:publish --all"
         ],
